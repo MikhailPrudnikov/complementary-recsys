@@ -3,25 +3,32 @@
 import argparse
 import csv
 import hashlib
-from pathlib import Path
 import subprocess
 import sys
+from itertools import chain
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TABLE = HERE.parents[1] / "docs/results/controlled-buy-view/runs.csv"
+RESULTS = HERE.parents[1] / "docs/results/controlled-buy-view"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run", required=True, help="ID from runs.csv")
+    parser.add_argument(
+        "--run", required=True, help="ID from runs.csv or transformer.csv"
+    )
     parser.add_argument(
         "--data", type=Path, required=True, help="Prepared dataset directory"
     )
     parser.add_argument("--output", type=Path, required=True, help="New run directory")
     parser.add_argument("--device", choices=["cpu", "mps", "cuda"], default="cpu")
     args = parser.parse_args()
-    with TABLE.open() as stream:
-        row = next((r for r in csv.DictReader(stream) if r["id"] == args.run), None)
+    with (
+        (RESULTS / "runs.csv").open() as original,
+        (RESULTS / "transformer.csv").open() as transformer,
+    ):
+        records = chain(csv.DictReader(original), csv.DictReader(transformer))
+        row = next((r for r in records if r["id"] == args.run), None)
     if row is None:
         parser.error("Unknown run ID")
     data = args.data.resolve()

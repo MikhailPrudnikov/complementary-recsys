@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from recsys.models import ContentEncoder, TwoTower
+from recsys.models import ContentEncoder, PairTransformer, TwoTower
 from recsys.sampling import sha
 from recsys.train import density_subset, digest, evaluate
 
@@ -91,7 +91,10 @@ def load_checkpoint(checkpoint, manifest, tokens, categories, train, device):
     encoder = ContentEncoder(
         tokens, categories, vocab_size, manifest["n_categories"], config["dim"]
     )
-    model = TwoTower(encoder, config["model"] == "shared", config["dim"])
+    if config["model"] == "transformer":
+        model = PairTransformer(encoder, config["dim"])
+    else:
+        model = TwoTower(encoder, config["model"] == "shared", config["dim"])
     model.load_state_dict(state, strict=True)
     for param in model.parameters():
         if not torch.isfinite(param).all():

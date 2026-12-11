@@ -13,7 +13,7 @@ from torch.nn import functional as F
 
 from .train import digest, density_subset, evaluate, synchronize
 from .sampling import make_batches, sha, shuffle_graph
-from .models import ContentEncoder, TwoTower
+from .models import ContentEncoder, PairTransformer, TwoTower
 
 
 def pair_loss(model, pairs, neg, categories, relation, device):
@@ -62,12 +62,12 @@ def update_schedule(model, schedule, steps):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Controlled train-only four-way comparison"
+        description="Controlled train-only buy/view comparison"
     )
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument(
-        "--model", choices=["buy", "mixed", "shared", "pretrain"], required=True
+        "--model", choices=["buy", "mixed", "shared", "pretrain", "transformer"], required=True
     )
     parser.add_argument(
         "--device", choices=["cpu", "mps", "cuda", "auto"], default="auto"
@@ -184,12 +184,15 @@ def main():
     encoder = ContentEncoder(
         tokens, categories, vocab_size, manifest["n_categories"], args.dim
     )
-    model = TwoTower(encoder, args.model == "shared", args.dim)
-    # Construct identical initial BUY heads for a common seed, including across head counts.
-    with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(args.seed + 902)
-        model.queries[0].reset_parameters()
-        model.candidates[0].reset_parameters()
+    if args.model == "transformer":
+        model = PairTransformer(encoder, args.dim)
+    else:
+        model = TwoTower(encoder, args.model == "shared", args.dim)
+        # Construct identical initial BUY heads for a common seed, including across head counts.
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(args.seed + 902)
+            model.queries[0].reset_parameters()
+            model.candidates[0].reset_parameters()
     model = model.to(device)
     torch.manual_seed(args.seed + 1903)
     if device == "mps":
@@ -250,7 +253,7 @@ def main():
                     v_pairs[i],
                     v_neg[i],
                     categories,
-                    int(args.model == "shared"),
+                    int(args.model in {"shared", "transformer"}),
                     device,
                 )
             loss = (buy_loss if buy_loss is not None else 0) + (
