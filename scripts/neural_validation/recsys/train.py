@@ -126,7 +126,7 @@ def synchronize(device):
 
 @torch.inference_mode()
 def evaluate(
-    model, edges, categories, full_train_buy, device, max_queries=0, popularity=None
+    model, edges, categories, full_train_buy, device, max_queries=0, popularity=None, *, include_top10=False
 ):
     if model is not None:
         model.eval()
@@ -195,6 +195,7 @@ def evaluate(
                         "recall10": recall,
                         "n_positives": len(positives),
                         "n_candidates": len(eligible),
+                        **({"top10": pool[order].astype(int).tolist()} if include_top10 else {}),
                     }
                 )
     synchronize(device)

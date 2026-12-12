@@ -1,0 +1,182 @@
+{
+  "amazon-100": {
+    "seeds": [
+      732,
+      733,
+      734
+    ],
+    "fraction": 1.0,
+    "benchmark_sha256": "b0bbc4fa0e2fcbbe07dfa800e23eb6f8de0ff9af98c65139d83583484a6c7595",
+    "mask_seed": 1729,
+    "training": {
+      "model": "pretrain",
+      "view_scope": "all",
+      "dim": 256,
+      "lr": 0.001,
+      "steps": 3000,
+      "view_weight": 0.3,
+      "batch_size": 64,
+      "negatives": 8,
+      "schedule": "baseline",
+      "shuffle_view": false
+    },
+    "prior": [
+      0.0,
+      0.35
+    ],
+    "hybrid": [
+      0.55,
+      0.7
+    ]
+  },
+  "electronics-100": {
+    "seeds": [
+      732,
+      733,
+      734
+    ],
+    "fraction": 1.0,
+    "benchmark_sha256": "a1aeaec13299d0ba6334c5b2c9447d435d5de9afa3aaefe8cd1aaa088002a946",
+    "mask_seed": 1729,
+    "training": {
+      "model": "mixed",
+      "view_scope": "cross-category",
+      "dim": 256,
+      "lr": 0.0015,
+      "steps": 1400,
+      "view_weight": 0.8,
+      "batch_size": 64,
+      "negatives": 8,
+      "schedule": "baseline",
+      "shuffle_view": false
+    },
+    "prior": [
+      0.0,
+      1.0
+    ],
+    "hybrid": [
+      0.9,
+      1.0
+    ]
+  },
+  "amazon-25": {
+    "seeds": [
+      732,
+      733,
+      734
+    ],
+    "fraction": 0.25,
+    "benchmark_sha256": "b0bbc4fa0e2fcbbe07dfa800e23eb6f8de0ff9af98c65139d83583484a6c7595",
+    "mask_seed": 1729,
+    "training": {
+      "model": "pretrain",
+      "view_scope": "all",
+      "dim": 256,
+      "lr": 0.001,
+      "steps": 3000,
+      "view_weight": 0.3,
+      "batch_size": 64,
+      "negatives": 8,
+      "schedule": "baseline",
+      "shuffle_view": false
+    },
+    "prior": [
+      0.0,
+      0.35
+    ],
+    "hybrid": [
+      0.55,
+      0.7
+    ]
+  },
+  "electronics-25": {
+    "seeds": [
+      732,
+      733,
+      734
+    ],
+    "fraction": 0.25,
+    "benchmark_sha256": "a1aeaec13299d0ba6334c5b2c9447d435d5de9afa3aaefe8cd1aaa088002a946",
+    "mask_seed": 1729,
+    "training": {
+      "model": "mixed",
+      "view_scope": "cross-category",
+      "dim": 256,
+      "lr": 0.0015,
+      "steps": 1400,
+      "view_weight": 0.8,
+      "batch_size": 64,
+      "negatives": 8,
+      "schedule": "baseline",
+      "shuffle_view": false
+    },
+    "prior": [
+      0.0,
+      0.35
+    ],
+    "hybrid": [
+      0.55,
+      1.0
+    ]
+  },
+  "amazon-50": {
+    "seeds": [
+      732,
+      733,
+      734
+    ],
+    "fraction": 0.5,
+    "benchmark_sha256": "b0bbc4fa0e2fcbbe07dfa800e23eb6f8de0ff9af98c65139d83583484a6c7595",
+    "mask_seed": 1729,
+    "training": {
+      "model": "pretrain",
+      "view_scope": "all",
+      "dim": 256,
+      "lr": 0.001,
+      "steps": 3000,
+      "view_weight": 0.3,
+      "batch_size": 64,
+      "negatives": 8,
+      "schedule": "baseline",
+      "shuffle_view": false
+    },
+    "prior": [
+      0.0,
+      0.35
+    ],
+    "hybrid": [
+      0.55,
+      0.7
+    ]
+  },
+  "electronics-50": {
+    "seeds": [
+      732,
+      733,
+      734
+    ],
+    "fraction": 0.5,
+    "benchmark_sha256": "a1aeaec13299d0ba6334c5b2c9447d435d5de9afa3aaefe8cd1aaa088002a946",
+    "mask_seed": 1729,
+    "training": {
+      "model": "mixed",
+      "view_scope": "cross-category",
+      "dim": 256,
+      "lr": 0.0015,
+      "steps": 1400,
+      "view_weight": 0.8,
+      "batch_size": 64,
+      "negatives": 8,
+      "schedule": "baseline",
+      "shuffle_view": false
+    },
+    "prior": [
+      0.0,
+      0.7
+    ],
+    "hybrid": [
+      0.55,
+      1.0
+    ]
+  }
+}

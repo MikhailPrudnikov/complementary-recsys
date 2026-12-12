@@ -15,13 +15,14 @@ OPTIONS = (
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--runs-csv", type=Path, default=HERE / "validation_runs.csv")
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--dataset", choices=["amazon-expanded-v2", "electronics-expanded-v2", "electronics-id-v2"])
     parser.add_argument("--run", help="Exact run name in the CSV")
     parser.add_argument("--device", choices=["auto", "mps", "cpu", "cuda"], default="auto")
     args = parser.parse_args()
-    with (HERE / "validation_runs.csv").open() as source:
+    with args.runs_csv.open() as source:
         rows = [
             row for row in csv.DictReader(source)
             if (args.dataset is None or row["dataset"] == args.dataset)
