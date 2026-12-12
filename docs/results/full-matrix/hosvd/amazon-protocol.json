@@ -1,0 +1,30 @@
+{
+  "dataset": "amazon",
+  "benchmark_sha256": "b0bbc4fa0e2fcbbe07dfa800e23eb6f8de0ff9af98c65139d83583484a6c7595",
+  "model": {
+    "name": "HOSVD",
+    "model": "hosvd",
+    "training": {
+      "rank": 32
+    },
+    "relation_rank": 2
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "buy_fractions": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "mask_seed": 1729,
+  "candidate_mask": "self + full train BUY (random static split; no temporal priority for validation)",
+  "primary_metric": "ndcg10",
+  "primary_fraction": 0.25,
+  "bootstrap_draws": 4000,
+  "bootstrap_unit": "source item",
+  "confidence_interval": "unadjusted percentile, fixed SVD seeds",
+  "view_control": "empty VIEW matrix vs all train VIEW; both score reconstructed BUY"
+}

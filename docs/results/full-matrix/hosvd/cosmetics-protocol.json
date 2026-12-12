@@ -1,0 +1,30 @@
+{
+  "dataset": "cosmetics",
+  "benchmark_sha256": "3dbeb371c8348f87cc82702915d16e76b95c34abef20b60e6bbded95b85fc9bd",
+  "model": {
+    "name": "HOSVD",
+    "model": "hosvd",
+    "training": {
+      "rank": 32
+    },
+    "relation_rank": 2
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "buy_fractions": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "mask_seed": 1729,
+  "candidate_mask": "self + full historical train BUY + validation BUY (temporal novel pairs)",
+  "primary_metric": "ndcg10",
+  "primary_fraction": 0.25,
+  "bootstrap_draws": 4000,
+  "bootstrap_unit": "source item",
+  "confidence_interval": "unadjusted percentile, fixed SVD seeds",
+  "view_control": "empty VIEW matrix vs all train VIEW; both score reconstructed BUY"
+}

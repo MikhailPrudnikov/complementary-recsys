@@ -1,0 +1,30 @@
+{
+  "dataset": "retailrocket",
+  "benchmark_sha256": "fcde27401119a7480e5301de33160ac8d8a35136c28647e4ed97e9c0186cbc6f",
+  "model": {
+    "name": "HOSVD",
+    "model": "hosvd",
+    "training": {
+      "rank": 32
+    },
+    "relation_rank": 2
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "buy_fractions": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "mask_seed": 1729,
+  "candidate_mask": "self + full historical train BUY + validation BUY (temporal novel pairs)",
+  "primary_metric": "ndcg10",
+  "primary_fraction": 0.25,
+  "bootstrap_draws": 4000,
+  "bootstrap_unit": "source item",
+  "confidence_interval": "unadjusted percentile, fixed SVD seeds",
+  "view_control": "empty VIEW matrix vs all train VIEW; both score reconstructed BUY"
+}

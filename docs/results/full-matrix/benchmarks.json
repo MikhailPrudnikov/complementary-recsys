@@ -1,0 +1,161 @@
+{
+  "amazon": {
+    "benchmark_sha256": "b0bbc4fa0e2fcbbe07dfa800e23eb6f8de0ff9af98c65139d83583484a6c7595",
+    "dataset": "amazon_musical_instruments",
+    "n_items": 49214,
+    "n_categories": 334,
+    "counts": {
+      "train_buy": 51546,
+      "train_view": 235120,
+      "validation_buy": 6244,
+      "test_buy": 6232,
+      "holdout": 15403
+    }
+  },
+  "electronics": {
+    "benchmark_sha256": "a1aeaec13299d0ba6334c5b2c9447d435d5de9afa3aaefe8cd1aaa088002a946",
+    "raw_sha256": "2030b8347da2cc32f40c701b0cf21f9968a58780f940d30f3e32b17932e37544",
+    "dataset": "REES46 Electronics with identity",
+    "n_items": 47947,
+    "n_categories": 323,
+    "counts": {
+      "holdout": 0,
+      "train_buy": 3428,
+      "train_view": 403654,
+      "validation_buy": 536,
+      "test_buy": 538
+    },
+    "cutoffs": [
+      "2021-01-30 10:17:09+00:00",
+      "2021-02-13 11:50:32+00:00"
+    ],
+    "policy": "Full known-item catalog, >=20 products per train category. Latest train attributes. Bidirectional within-session pairs. Novel cross-category buys. Evaluation positives exclude earlier buy periods. Train sampler has no future-pair exclusion."
+  },
+  "retailrocket": {
+    "benchmark_sha256": "fcde27401119a7480e5301de33160ac8d8a35136c28647e4ed97e9c0186cbc6f",
+    "dataset": "Retailrocket with identity",
+    "n_items": 165672,
+    "n_categories": 714,
+    "counts": {
+      "holdout": 0,
+      "train_view": 2232324,
+      "train_buy": 11466,
+      "validation_buy": 1488,
+      "test_buy": 1076
+    },
+    "cutoffs": [
+      "2015-08-18T04:23:20.445000+00:00",
+      "2015-09-02T17:49:14.032000+00:00"
+    ],
+    "policy": "Global 80/90% timestamp cutoffs, frozen train catalog and properties. Minimum 20 items per train category. Pair distinct items within a transaction for cross-category BUY, within a 30-min session of at most 50 unique viewed products for VIEW. Novel evaluation BUY pairs exclude previously purchased pairs; previously viewed pairs remain. Both directions of each pair stay together. No future negatives mask."
+  },
+  "electronics-users": {
+    "benchmark_sha256": "10140c291da0784fbb0eec77f0ac52948d45f9a30179d0c98d36f79aab609502",
+    "retrieval_benchmark_sha256": "a1aeaec13299d0ba6334c5b2c9447d435d5de9afa3aaefe8cd1aaa088002a946",
+    "raw_sha256": "2030b8347da2cc32f40c701b0cf21f9968a58780f940d30f3e32b17932e37544",
+    "dataset": "REES46 Electronics with identity",
+    "n_items": 47947,
+    "n_users": 47077,
+    "n_categories": 323,
+    "counts": {
+      "train_view": {
+        "novel_user_edges": 610958,
+        "known_user_edges": 610958
+      },
+      "train": {
+        "novel_user_edges": 3890,
+        "known_user_edges": 3890
+      },
+      "validation": {
+        "novel_user_edges": 542,
+        "known_user_edges": 18
+      },
+      "test": {
+        "novel_user_edges": 564,
+        "known_user_edges": 62
+      }
+    },
+    "cutoffs": [
+      "2021-01-30 10:17:09+00:00",
+      "2021-02-13 11:50:32+00:00"
+    ],
+    "policy": "Full known-item catalog, >=20 products per train category. Latest train attributes. Bidirectional within-session pairs. Novel cross-category buys. Evaluation positives exclude earlier buy periods. Train sampler has no future-pair exclusion.",
+    "personal_protocol": "Frozen retrieval catalog and item pairs, users restored from source groups"
+  },
+  "retailrocket-users": {
+    "benchmark_sha256": "c986cbbf68d590a847bd8f715fc6a22a04177d9e10b880ca2d2e400d8e4993c3",
+    "retrieval_benchmark_sha256": "fcde27401119a7480e5301de33160ac8d8a35136c28647e4ed97e9c0186cbc6f",
+    "dataset": "Retailrocket with identity",
+    "n_items": 165672,
+    "n_users": 162983,
+    "n_categories": 714,
+    "counts": {
+      "train_view": {
+        "novel_user_edges": 2811648,
+        "known_user_edges": 2811648
+      },
+      "train": {
+        "novel_user_edges": 11744,
+        "known_user_edges": 11744
+      },
+      "validation": {
+        "novel_user_edges": 1494,
+        "known_user_edges": 416
+      },
+      "test": {
+        "novel_user_edges": 1092,
+        "known_user_edges": 156
+      }
+    },
+    "cutoffs": [
+      "2015-08-18T04:23:20.445000+00:00",
+      "2015-09-02T17:49:14.032000+00:00"
+    ],
+    "policy": "Global 80/90% timestamp cutoffs, frozen train catalog and properties. Minimum 20 items per train category. Pair distinct items within a transaction for cross-category BUY, within a 30-min session of at most 50 unique viewed products for VIEW. Novel evaluation BUY pairs exclude previously purchased pairs; previously viewed pairs remain. Both directions of each pair stay together. No future negatives mask.",
+    "personal_protocol": "Frozen retrieval catalog and item pairs, users restored from source groups"
+  },
+  "cosmetics-3000": {
+    "benchmark_sha256": "3dbeb371c8348f87cc82702915d16e76b95c34abef20b60e6bbded95b85fc9bd",
+    "dataset": "cosmetics with identity",
+    "n_items": 18363,
+    "n_users": 3000,
+    "n_categories": 181,
+    "counts": {
+      "train": {
+        "novel_user_edges": 1102228,
+        "known_user_edges": 1102228
+      },
+      "validation": {
+        "novel_user_edges": 46606,
+        "known_user_edges": 46606
+      },
+      "test": {
+        "novel_user_edges": 53266,
+        "known_user_edges": 53266
+      }
+    },
+    "policy": "Train-only category mode and BUY degree, minimum 20 items per category. Bidirectional pairs, novel cross-category BUY. User controls on known users."
+  },
+  "cosmetics-1500": {
+    "benchmark_sha256": "1d5e508cefc9eb98b998ae04e11d5aa7df280e0af656dcfe0ccccb6cda101ef9",
+    "dataset": "cosmetics with identity",
+    "n_items": 18290,
+    "n_users": 1500,
+    "n_categories": 186,
+    "counts": {
+      "train": {
+        "novel_user_edges": 657062,
+        "known_user_edges": 657062
+      },
+      "validation": {
+        "novel_user_edges": 26500,
+        "known_user_edges": 26500
+      },
+      "test": {
+        "novel_user_edges": 31252,
+        "known_user_edges": 31252
+      }
+    },
+    "policy": "Train-only category mode and BUY degree, minimum 20 items per category. Bidirectional pairs, novel cross-category BUY. User controls on known users."
+  }
+}
