@@ -23,12 +23,19 @@ def digest(path):
 
 
 def density_subset(edges, fraction, seed=1729):
-    keys = sorted({tuple(sorted(map(int, p))) for p in edges})
+    if not 0 < fraction <= 1:
+        raise ValueError("Expected a BUY fraction in (0, 1]")
+    edges = np.asarray(edges, dtype=np.int64).reshape(-1, 2)
+    if fraction == 1 or not len(edges):
+        return edges
+    # Packed keys preserve lexicographic order and keep both directions together.
+    n = int(edges.max()) + 1
+    packed = edges.min(axis=1) * n + edges.max(axis=1)
+    keys, inverse = np.unique(packed, return_inverse=True)
     order = np.random.default_rng(seed).permutation(len(keys))
-    keep = {keys[i] for i in order[: max(1, int(len(keys) * fraction))]}
-    return np.array(
-        [p for p in edges if tuple(sorted(map(int, p))) in keep], dtype=np.int64
-    ).reshape(-1, 2)
+    keep = np.zeros(len(keys), dtype=bool)
+    keep[order[:max(1, int(len(keys) * fraction))]] = True
+    return edges[keep[inverse.reshape(-1)]]
 
 
 class NegativeSampler:
@@ -202,6 +209,7 @@ def evaluate(
     return {
         "ndcg10": float(np.mean([x["ndcg10"] for x in rows])),
         "recall10": float(np.mean([x["recall10"] for x in rows])),
+        "hit_rate10": float(np.mean([x["recall10"] > 0 for x in rows])),
         "n_queries": len(rows),
         "seconds_including_candidate_encoding": time.perf_counter() - start,
         "mean_candidates": float(np.mean([x["n_candidates"] for x in rows])),

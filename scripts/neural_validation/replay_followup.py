@@ -8,6 +8,7 @@ import numpy as np
 import torch
 from eval_locked import check_splits, prior_period_mask
 from graph_tower import fit_graph
+from recsys.sampling import catalog_tokens
 from recsys.train import density_subset, digest, evaluation_queries, rank_metrics
 from tower_adapter import fit_adapter
 
@@ -18,7 +19,7 @@ RECIPES = (
 
 
 class Dataset:
-    def __init__(self, path, fraction, window):
+    def __init__(self, path, fraction, window, mask_seed=1729):
         self.manifest = json.loads((path / "manifest.json").read_text())
         archive = path / "benchmark.npz"
         if digest(archive) != self.manifest["benchmark_sha256"]:
@@ -38,8 +39,9 @@ class Dataset:
                 targets = a["test_buy"]
                 check_splits(self.train, valid, targets, len(self.categories))
                 mask, _ = prior_period_mask(self.manifest["dataset"], self.train, valid)
+        self.tokens = catalog_tokens(self.tokens, self.manifest)
         self.categories = self.categories.astype(np.int64)
-        self.visible = density_subset(self.train, fraction)
+        self.visible = density_subset(self.train, fraction, mask_seed)
         self.count = np.bincount(self.categories)
         self.start = np.cumsum(self.count) - self.count
         self.pool = np.argsort(self.categories, kind="stable")

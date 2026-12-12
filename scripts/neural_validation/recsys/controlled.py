@@ -12,7 +12,7 @@ import torch
 from torch.nn import functional as F
 
 from .train import digest, density_subset, evaluate, synchronize
-from .sampling import make_batches, sha, shuffle_graph
+from .sampling import catalog_tokens, make_batches, sha, shuffle_graph
 from .models import ContentEncoder, PairTransformer, TwoTower
 
 
@@ -60,7 +60,7 @@ def update_schedule(model, schedule, steps):
                 yield phase, i
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Controlled train-only buy/view comparison"
     )
@@ -109,7 +109,7 @@ def main():
         default="all",
     )
     parser.add_argument("--mask-seed", type=int, default=1729)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.mask_seed < 0:
         parser.error("--mask-seed must be nonnegative")
     if args.view_scope != "all" and args.model != "mixed":
@@ -160,9 +160,8 @@ def main():
     if "with identity" in manifest["dataset"]:
         # This catalog is explicitly built from all items seen before the temporal split.
         # The old last token encodes presence in either full BUY or VIEW: discard it.
-        first_id = int(tokens[:, :-1].max()) + 1
-        tokens[:, -1] = first_id + np.arange(len(tokens))
-        vocab_size = first_id + len(tokens)
+        tokens = catalog_tokens(tokens, manifest)
+        vocab_size = int(tokens.max()) + 1
         identity = "one stable identity per item in fixed train-period catalog"
     b_pairs, b_neg, b_stats = make_batches(
         buy, categories, args.steps, args.batch_size, args.negatives, args.seed, 0

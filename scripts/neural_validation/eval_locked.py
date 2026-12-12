@@ -8,13 +8,13 @@ import numpy as np
 import torch
 
 from recsys.models import ContentEncoder, PairTransformer, TwoTower
-from recsys.sampling import sha
+from recsys.sampling import catalog_tokens, sha
 from recsys.train import density_subset, digest, evaluate
 
 
 def prior_period_mask(dataset, train, valid):
     name = dataset.lower().replace(" ", "")
-    if "electronics" in name or "retailrocket" in name:
+    if any(domain in name for domain in ("electronics", "retailrocket", "cosmetics")):
         return np.vstack(
             [train, valid]
         ), "self + full historical train BUY + validation BUY (temporal novel pairs)"
@@ -78,10 +78,8 @@ def load_checkpoint(checkpoint, manifest, tokens, categories, train, device):
         config["identity_policy"]
         == "one stable identity per item in fixed train-period catalog"
     ):
-        first_id = int(tokens[:, :-1].max()) + 1
-        tokens = tokens.copy()
-        tokens[:, -1] = first_id + np.arange(len(tokens))
-        vocab_size = first_id + len(tokens)
+        tokens = catalog_tokens(tokens, manifest)
+        vocab_size = int(tokens.max()) + 1
     if sha(tokens) != config["tokens_sha256"] or not np.array_equal(
         tokens, state["encoder.tokens"].numpy()
     ):
@@ -102,7 +100,7 @@ def load_checkpoint(checkpoint, manifest, tokens, categories, train, device):
     return model.to(device).eval(), config, visible
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--checkpoint", type=Path)
@@ -114,7 +112,7 @@ def main():
     parser.add_argument(
         "--mask-seed", type=int, help="MostPopular BUY thinning seed, default 1729"
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.mask_seed is not None and (not args.popular or args.mask_seed < 0):
         parser.error(
             "--mask-seed is nonnegative and only overrides the MostPopular subset"

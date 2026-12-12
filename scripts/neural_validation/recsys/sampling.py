@@ -6,6 +6,15 @@ import hashlib
 import numpy as np
 
 
+def catalog_tokens(tokens, manifest):
+    """Use one ID per catalog item, independent of hidden BUY and VIEW edges."""
+    if "with identity" not in manifest["dataset"]:
+        return tokens
+    result = tokens.copy()
+    result[:, -1] = int(tokens[:, :-1].max()) + 1 + np.arange(len(tokens))
+    return result
+
+
 def sha(array):
     return hashlib.sha256(np.ascontiguousarray(array).view(np.uint8)).hexdigest()
 

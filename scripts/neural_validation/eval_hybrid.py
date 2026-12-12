@@ -74,13 +74,13 @@ def measure(model, keys, rows, mix):
             for i in range(0, len(keys), 512)
         ]
     ).numpy()
-    values = np.empty((len(keys), len(NAMES), 2))
+    values = np.empty((len(keys), len(mix), 2))
     for i, (ids, relevant, pop, context) in enumerate(rows):
         neural = standardize(
             np.einsum("ij,j->i", candidates[ids], queries[i]).astype(np.float64)
         )
         scores = np.column_stack([neural, pop, context]) @ mix.T
-        for j in range(len(NAMES)):
+        for j in range(len(mix)):
             top = ids[np.lexsort((ids, -scores[:, j]))[:10]]
             values[i, j] = rank_metrics(top, relevant)
     return values
