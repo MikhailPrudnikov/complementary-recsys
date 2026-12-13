@@ -87,7 +87,7 @@ def main():
     manifest = json.loads((benchmark / 'manifest.json').read_text())
     npz = benchmark / 'benchmark.npz'
     expected = (expected_fingerprint(args.dataset) if args.dataset != 'cosmetics'
-                else '3dbeb371c8348f87cc82702915d16e76b95c34abef20b60e6bbded95b85fc9bd')
+                else 'c521a8f67984964dd1461c38e7cce1e8e7ab0c23a54c25a6bdd825d466e1e994')
     if not expected == manifest['benchmark_sha256'] == digest(npz):
         raise ValueError(f'{args.dataset} does not match the published benchmark')
     with np.load(npz, allow_pickle=False) as archive:

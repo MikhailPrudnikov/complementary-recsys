@@ -50,112 +50,155 @@
     "policy": "Global 80/90% timestamp cutoffs, frozen train catalog and properties. Minimum 20 items per train category. Pair distinct items within a transaction for cross-category BUY, within a 30-min session of at most 50 unique viewed products for VIEW. Novel evaluation BUY pairs exclude previously purchased pairs; previously viewed pairs remain. Both directions of each pair stay together. No future negatives mask."
   },
   "electronics-users": {
-    "benchmark_sha256": "10140c291da0784fbb0eec77f0ac52948d45f9a30179d0c98d36f79aab609502",
-    "retrieval_benchmark_sha256": "a1aeaec13299d0ba6334c5b2c9447d435d5de9afa3aaefe8cd1aaa088002a946",
-    "raw_sha256": "2030b8347da2cc32f40c701b0cf21f9968a58780f940d30f3e32b17932e37544",
-    "dataset": "REES46 Electronics with identity",
-    "n_items": 47947,
-    "n_users": 47077,
-    "n_categories": 323,
+    "benchmark_sha256": "35b25485eb985006f57646982a71e4b7fa47288bc905275d2ea788b81e57c9dd",
+    "dataset": "electronics with identity",
+    "n_items": 17765,
+    "n_users": 48679,
+    "n_categories": 190,
     "counts": {
-      "train_view": {
-        "novel_user_edges": 610958,
-        "known_user_edges": 610958
-      },
       "train": {
-        "novel_user_edges": 3890,
-        "known_user_edges": 3890
+        "novel_user_edges": 3772,
+        "known_user_edges": 3772
       },
       "validation": {
-        "novel_user_edges": 542,
-        "known_user_edges": 18
+        "novel_user_edges": 438,
+        "known_user_edges": 12
       },
       "test": {
-        "novel_user_edges": 564,
-        "known_user_edges": 62
+        "novel_user_edges": 424,
+        "known_user_edges": 42
       }
     },
-    "cutoffs": [
-      "2021-01-30 10:17:09+00:00",
-      "2021-02-13 11:50:32+00:00"
-    ],
-    "policy": "Full known-item catalog, >=20 products per train category. Latest train attributes. Bidirectional within-session pairs. Novel cross-category buys. Evaluation positives exclude earlier buy periods. Train sampler has no future-pair exclusion.",
-    "personal_protocol": "Frozen retrieval catalog and item pairs, users restored from source groups"
+    "policy": "Train-only category mode and BUY degree, minimum 20 items per category. Bidirectional pairs, novel cross-category BUY. User controls on known users.",
+    "max_items": 20000,
+    "max_users": null,
+    "input_split": "data/splits/seed_42/rees46_electronics",
+    "input_split_info": {
+      "validation_start": "2021-01-30 10:17:09+00:00",
+      "test_start": "2021-02-13 11:50:32+00:00",
+      "events_removed": 15849,
+      "seed": 42,
+      "train_share": 0.8,
+      "validation_share": 0.1
+    },
+    "input_split_sha256": {
+      "train.csv.gz": "b8a8dbe065f78920a1d952de4c4be97cd7721237f3eef5be8159ddac60045abd",
+      "validation.csv.gz": "5aa596d0929be4aa9dcdd6a78e1515d09a6451fe76593b38dc5c63fbbccfcdf1",
+      "test.csv.gz": "ea90d4940dd7d3f932024f1ec3ca588d3795ce8bc314f6bbcab25621fcd3de7c"
+    }
   },
   "retailrocket-users": {
-    "benchmark_sha256": "c986cbbf68d590a847bd8f715fc6a22a04177d9e10b880ca2d2e400d8e4993c3",
-    "retrieval_benchmark_sha256": "fcde27401119a7480e5301de33160ac8d8a35136c28647e4ed97e9c0186cbc6f",
-    "dataset": "Retailrocket with identity",
-    "n_items": 165672,
-    "n_users": 162983,
-    "n_categories": 714,
+    "benchmark_sha256": "15b7e3b88bd12d029f8bdcda37a9f99e207afbecfcf40a690dc4b56c07e8b99e",
+    "dataset": "retailrocket with identity",
+    "n_items": 16224,
+    "n_users": 129288,
+    "n_categories": 265,
     "counts": {
-      "train_view": {
-        "novel_user_edges": 2811648,
-        "known_user_edges": 2811648
-      },
       "train": {
-        "novel_user_edges": 11744,
-        "known_user_edges": 11744
+        "novel_user_edges": 5630,
+        "known_user_edges": 5630
       },
       "validation": {
-        "novel_user_edges": 1494,
-        "known_user_edges": 416
+        "novel_user_edges": 154,
+        "known_user_edges": 72
       },
       "test": {
-        "novel_user_edges": 1092,
-        "known_user_edges": 156
+        "novel_user_edges": 140,
+        "known_user_edges": 42
       }
     },
-    "cutoffs": [
-      "2015-08-18T04:23:20.445000+00:00",
-      "2015-09-02T17:49:14.032000+00:00"
-    ],
-    "policy": "Global 80/90% timestamp cutoffs, frozen train catalog and properties. Minimum 20 items per train category. Pair distinct items within a transaction for cross-category BUY, within a 30-min session of at most 50 unique viewed products for VIEW. Novel evaluation BUY pairs exclude previously purchased pairs; previously viewed pairs remain. Both directions of each pair stay together. No future negatives mask.",
-    "personal_protocol": "Frozen retrieval catalog and item pairs, users restored from source groups"
+    "policy": "Train-only category mode and BUY degree, minimum 20 items per category. Bidirectional pairs, novel cross-category BUY. User controls on known users.",
+    "max_items": 20000,
+    "max_users": null,
+    "input_split": "data/splits/seed_42/retailrocket",
+    "input_split_info": {
+      "validation_start": "2015-08-18 04:23:20.445000+00:00",
+      "test_start": "2015-09-02 17:49:14.032000+00:00",
+      "events_removed": 305,
+      "seed": 42,
+      "train_share": 0.8,
+      "validation_share": 0.1
+    },
+    "input_split_sha256": {
+      "train.csv.gz": "50974259deb2352350108abc0d9a16a4e8776b0ba2757771e3862f29a11eeb37",
+      "validation.csv.gz": "89593d413550902b68279170ed84af76948d6fe1c20b978455249c0351bc2bd6",
+      "test.csv.gz": "732f208ba9e574d8baf264d89d9382bb21306fdc422a262c025f2b879ab272a5"
+    }
   },
   "cosmetics-3000": {
-    "benchmark_sha256": "3dbeb371c8348f87cc82702915d16e76b95c34abef20b60e6bbded95b85fc9bd",
+    "benchmark_sha256": "c521a8f67984964dd1461c38e7cce1e8e7ab0c23a54c25a6bdd825d466e1e994",
     "dataset": "cosmetics with identity",
-    "n_items": 18363,
+    "n_items": 18442,
     "n_users": 3000,
     "n_categories": 181,
     "counts": {
       "train": {
-        "novel_user_edges": 1102228,
-        "known_user_edges": 1102228
+        "novel_user_edges": 1816996,
+        "known_user_edges": 1816996
       },
       "validation": {
-        "novel_user_edges": 46606,
-        "known_user_edges": 46606
+        "novel_user_edges": 97436,
+        "known_user_edges": 97436
       },
       "test": {
-        "novel_user_edges": 53266,
-        "known_user_edges": 53266
+        "novel_user_edges": 99592,
+        "known_user_edges": 99592
       }
     },
-    "policy": "Train-only category mode and BUY degree, minimum 20 items per category. Bidirectional pairs, novel cross-category BUY. User controls on known users."
+    "policy": "Train-only category mode and BUY degree, minimum 20 items per category. Bidirectional pairs, novel cross-category BUY. User controls on known users.",
+    "max_items": 20000,
+    "max_users": 3000,
+    "input_split": "data/splits/seed_42/rees46_cosmetics",
+    "input_split_info": {
+      "validation_start": "2020-01-31 23:40:01+00:00",
+      "test_start": "2020-02-14 20:06:22+00:00",
+      "events_removed": 506570,
+      "seed": 42,
+      "train_share": 0.8,
+      "validation_share": 0.1
+    },
+    "input_split_sha256": {
+      "train.csv.gz": "a83613eeebeb9590e60a8da47fab32d7e5de136ee203e8e0403aa40621528d4a",
+      "validation.csv.gz": "ace718bf27a8f7af1f66f717e60dede29159cbbb326183d3d5f6ec86d5617ead",
+      "test.csv.gz": "e8716de592ecc8f012d808ff13ee823098296e89572b547c168655cd72c4cc82"
+    }
   },
   "cosmetics-1500": {
-    "benchmark_sha256": "1d5e508cefc9eb98b998ae04e11d5aa7df280e0af656dcfe0ccccb6cda101ef9",
+    "benchmark_sha256": "db0a2fa46efaa660b03a3a753d1ae154b5ef24c247f87001caf4137b75441e29",
     "dataset": "cosmetics with identity",
-    "n_items": 18290,
+    "n_items": 18430,
     "n_users": 1500,
-    "n_categories": 186,
+    "n_categories": 184,
     "counts": {
       "train": {
-        "novel_user_edges": 657062,
-        "known_user_edges": 657062
+        "novel_user_edges": 1108608,
+        "known_user_edges": 1108608
       },
       "validation": {
-        "novel_user_edges": 26500,
-        "known_user_edges": 26500
+        "novel_user_edges": 59068,
+        "known_user_edges": 59068
       },
       "test": {
-        "novel_user_edges": 31252,
-        "known_user_edges": 31252
+        "novel_user_edges": 65938,
+        "known_user_edges": 65938
       }
     },
-    "policy": "Train-only category mode and BUY degree, minimum 20 items per category. Bidirectional pairs, novel cross-category BUY. User controls on known users."
+    "policy": "Train-only category mode and BUY degree, minimum 20 items per category. Bidirectional pairs, novel cross-category BUY. User controls on known users.",
+    "max_items": 20000,
+    "max_users": 1500,
+    "input_split": "data/splits/seed_42/rees46_cosmetics",
+    "input_split_info": {
+      "validation_start": "2020-01-31 23:40:01+00:00",
+      "test_start": "2020-02-14 20:06:22+00:00",
+      "events_removed": 506570,
+      "seed": 42,
+      "train_share": 0.8,
+      "validation_share": 0.1
+    },
+    "input_split_sha256": {
+      "train.csv.gz": "a83613eeebeb9590e60a8da47fab32d7e5de136ee203e8e0403aa40621528d4a",
+      "validation.csv.gz": "ace718bf27a8f7af1f66f717e60dede29159cbbb326183d3d5f6ec86d5617ead",
+      "test.csv.gz": "e8716de592ecc8f012d808ff13ee823098296e89572b547c168655cd72c4cc82"
+    }
   }
 }

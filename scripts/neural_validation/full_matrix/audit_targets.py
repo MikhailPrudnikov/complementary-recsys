@@ -84,7 +84,7 @@ def audit(file, data):
 def main():
     folders = [ROOT / 'runs/amazon-tucker', ROOT / 'runs/cosmetics-3000', ROOT / 'runs/cosmetics-1500']
     folders.extend(HOME / path for path in ('factors', 'neural', 'personal-other',
-                                            'personal-cosmetics-3000', 'personal-cosmetics-1500'))
+                                            'personal-cosmetics-3000', 'personal-cosmetics-1500', 'personal-retailrocket'))
     cache = {}
     counts = Counter()
     per_domain = Counter()
@@ -97,6 +97,8 @@ def main():
             if personal:
                 catalog = (catalog.with_name(domain + '-users') if domain != 'cosmetics' else
                            catalog.with_name('cosmetics-1500' if '1500' in folder.name else 'cosmetics-3000') / 'cosmetics')
+                if domain == 'cosmetics' and '1500' not in folder.name and not catalog.exists():
+                    catalog = ROOT / 'data/controlled/cosmetics'
             cache_key = catalog, saved['buy_fraction'], personal
             if cache_key not in cache:
                 cache[cache_key] = expected(*cache_key)

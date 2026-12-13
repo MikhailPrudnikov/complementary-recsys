@@ -1,6 +1,6 @@
 {
   "dataset": "cosmetics",
-  "benchmark_sha256": "3dbeb371c8348f87cc82702915d16e76b95c34abef20b60e6bbded95b85fc9bd",
+  "benchmark_sha256": "c521a8f67984964dd1461c38e7cce1e8e7ab0c23a54c25a6bdd825d466e1e994",
   "test_mask": "self + full historical train BUY + validation BUY (temporal novel pairs)",
   "seeds": [
     42,
@@ -142,7 +142,7 @@
           1.0,
           0.0
         ],
-        "validation_ndcg10": 0.288003438003771
+        "validation_ndcg10": 0.2888631549538785
       },
       "hybrid-val": {
         "weights": [
@@ -150,7 +150,7 @@
           0.5625,
           0.1875
         ],
-        "validation_ndcg10": 0.28300210215890714
+        "validation_ndcg10": 0.2842497597120308
       }
     },
     "50": {
@@ -160,7 +160,7 @@
           1.0,
           0.0
         ],
-        "validation_ndcg10": 0.2881046396902441
+        "validation_ndcg10": 0.2875107856310608
       },
       "hybrid-val": {
         "weights": [
@@ -168,7 +168,7 @@
           0.5625,
           0.1875
         ],
-        "validation_ndcg10": 0.28224208967975034
+        "validation_ndcg10": 0.2836641699383733
       }
     },
     "25": {
@@ -178,7 +178,7 @@
           1.0,
           0.0
         ],
-        "validation_ndcg10": 0.2846373591900363
+        "validation_ndcg10": 0.28597743159366634
       },
       "hybrid-val": {
         "weights": [
@@ -186,7 +186,7 @@
           0.75,
           0.0
         ],
-        "validation_ndcg10": 0.2805440508461243
+        "validation_ndcg10": 0.2815958031847662
       }
     }
   }
