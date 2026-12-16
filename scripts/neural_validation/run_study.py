@@ -104,9 +104,14 @@ def followup_run(args, folder):
             _, values = fit_adapter(data, checkpoint, args.device, args.seed, args.steps,
                                     True, {"model": "mixed", "steps": args.backbone_steps})
         else:
-            model, _, visible = eval_locked.load_checkpoint(
+            model, config, visible = eval_locked.load_checkpoint(
                 checkpoint, data.manifest, data.tokens, data.categories, data.train, "cpu"
             )
+            expected = {"model": "mixed", "seed": args.seed, "steps": args.backbone_steps,
+                        "buy_fraction": args.fraction, "mask_seed": args.mask_seed}
+            if (any(config.get(k) != v for k, v in expected.items())
+                    or not np.array_equal(visible, data.visible)):
+                raise ValueError(f"Incompatible Mixed checkpoint: {checkpoint}")
             with np.load(args.data / "benchmark.npz") as arrays:
                 mask, _ = eval_locked.prior_period_mask(data.manifest["dataset"], data.train,
                                                        arrays["validation_buy"])
@@ -122,7 +127,10 @@ def run_one(args, folder, manifest):
     dest = folder / args.model
     if dest.exists():
         saved = json.loads((dest / "metrics.json").read_text())
-        if saved["steps"] != args.steps or saved["benchmark_sha256"] != manifest["benchmark_sha256"]:
+        expected = {"steps": args.steps, "benchmark_sha256": manifest["benchmark_sha256"],
+                    "dataset": args.dataset, "model": args.model, "buy_fraction": args.fraction,
+                    "seed": args.seed, "mask_seed": args.mask_seed}
+        if any(saved.get(k) != v for k, v in expected.items()):
             raise ValueError(f"Incompatible previous run in {dest}")
         return saved
     folder.mkdir(parents=True, exist_ok=True)
@@ -143,9 +151,17 @@ def run_one(args, folder, manifest):
         return row
 
 
-def summarize(output):
+def study_models(report):
+    """Keep archived Graph Tower available outside the final report."""
+    followup = ("adapter", "hybrid") if report else FOLLOWUP
+    return [*FACTORS, *NEURAL, *followup, *PERSONAL]
+
+
+def summarize(output, report=False):
     rows = [json.loads(p.read_text()) for p in sorted(output.glob("*/*/*/*/metrics.json"))
             if p.parent.name in {*FACTORS, *NEURAL, *PERSONAL, *FOLLOWUP, *CONTROLS}]
+    if report:
+        rows = [r for r in rows if r["model"] != "graph-tower"]
     table = pd.DataFrame(rows)
     groups = ["dataset", "protocol", "buy_fraction"]
     for column in ("visible_buy_edges_sha256", "n_queries", "benchmark_sha256"):
@@ -185,7 +201,9 @@ def main():
     parser.add_argument("--data-root", type=Path, default=ROOT / "data/controlled")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--datasets", nargs="+", choices=DATASETS, default=DATASETS)
-    parser.add_argument("--models", nargs="+", choices=[*FACTORS, *NEURAL, *PERSONAL, *FOLLOWUP, *CONTROLS])
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--report", action="store_true", help="Run the report models without the archived Graph Tower")
+    group.add_argument("--models", nargs="+", choices=[*FACTORS, *NEURAL, *PERSONAL, *FOLLOWUP, *CONTROLS])
     parser.add_argument("--fractions", nargs="+", type=float, choices=[1, .5, .25], default=[1, .5, .25])
     parser.add_argument("--seeds", nargs="+", type=int, default=[42, 43, 44])
     parser.add_argument("--mask-seed", type=int, default=1729)
@@ -195,7 +213,7 @@ def main():
     args = parser.parse_args()
     if args.steps is not None and args.steps < 1:
         parser.error("Use a positive step count")
-    models = list(args.models or [*FACTORS, *NEURAL, *FOLLOWUP, *PERSONAL])
+    models = list(args.models or study_models(args.report))
     if args.controls:
         models = list(dict.fromkeys([*models, *CONTROLS]))
     if set(models) & {"hybrid", "adapter"}:
@@ -237,7 +255,7 @@ def main():
                                                  model=model, fraction=fraction, device=args.device,
                                                  mask_seed=args.mask_seed)
                         run_one(job, folder, manifest)
-                    summarize(args.output)
+                    summarize(args.output, report=args.report)
 
 
 if __name__ == "__main__":
